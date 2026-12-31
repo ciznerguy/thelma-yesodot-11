@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פעולות ב-C#: שיעור ראשון</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap">
+<style>
+body{font-family:'Heebo',Arial,sans-serif;color:#1F2A44}
+section{background:#FAF9F5;padding:72px 112px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:200px;line-height:1.1;font-weight:800;margin:0}
+h2{font-size:64px;line-height:1.25;color:#22336B;font-weight:800;margin:0}
+h3{font-size:40px;line-height:1.5;color:#22336B;margin:0}
+p{margin:0;font-size:32px;line-height:1.5}
+.eyebrow{font-size:28px;font-weight:700;color:#14707F}
+.lead{font-size:44px}
+.dark{background:#22336B;color:#FAF9F5;justify-content:center;align-items:flex-start}
+.dark .eyebrow{color:#8FE3EC}
+.code{font-family:'Roboto Mono','Courier New',monospace;font-size:30px;line-height:1.45;background:#14213D;color:#F1F4FA;padding:24px 36px;border-radius:18px;margin:0}
+.small{font-size:26px}
+.out{font-family:'Roboto Mono','Courier New',monospace;font-size:26px;line-height:1.25;background:#111111;color:#F5F5F5;padding:16px 28px;border-radius:12px;margin:0}
+.cols{display:flex;gap:56px;align-items:flex-start}
+.side{display:flex;flex-direction:column;gap:20px;width:640px}
+.main{display:flex;flex-direction:column;gap:20px;flex:1}
+.note{background:#E3F4F6;border-radius:16px;padding:16px 28px}
+.warn{background:#FCE9D9}
+.big{font-size:40px}
+.quote{background:#EAF2DC;font-weight:700}
+.cards{display:flex;gap:32px}
+.card{background:#FFFFFF;border-radius:20px;padding:32px;border-top:8px solid #2FA9BC;display:flex;flex-direction:column;gap:16px;flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.two{display:flex;gap:40px}
+.rows{display:flex;flex-direction:column;gap:22px}
+.row{display:flex;align-items:center;gap:40px}
+.row .code{width:920px}
+.row p{font-size:36px}
+.bad p{color:#A2430F;font-weight:700}
+.anatomy{display:flex;justify-content:center;align-items:flex-start;gap:20px;margin:40px 0}
+.part{display:flex;flex-direction:column;align-items:center;gap:16px}
+.tok{font-family:'Roboto Mono','Courier New',monospace;font-size:44px;font-weight:700;padding:20px 30px;border-radius:16px;color:#FFFFFF;background:#22336B;white-space:nowrap}
+.p1 .tok{background:#14707F}
+.p2 .tok{background:#4E7326}
+.p3 .tok{background:#A2430F}
+.lbl{font-size:32px;font-weight:700}
+.dot{font-size:72px;font-weight:700}
+.flow{display:flex;align-items:center;justify-content:center;gap:48px;margin:24px 0}
+.io{background:#EAF2DC;border-radius:100px;padding:30px 60px}
+.io p,.arrow{font-size:72px;font-weight:800}
+.box{background:#111111;color:#FFFFFF;border-radius:24px;padding:40px 90px;display:flex;flex-direction:column;align-items:center}
+.box p{font-size:48px;font-family:'Roboto Mono','Courier New',monospace}
+.box .q{font-size:110px;color:#FFD479}
+.step{background:#FFFFFF;border-radius:14px;padding:14px 24px}
+.zone{border:4px solid #2FA9BC;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.z2{border:4px dashed #6E9B3B}
+.ztitle{font-weight:700;font-size:32px}
+table{font-size:28px;background:#FFFFFF}
+th{color:#22336B;font-weight:800}
+.fragment{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
+.fragment.visible{opacity:1;transform:translateY(0)}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+h2,.eyebrow{animation:up .5s ease both}
+.cols .main,.flow,.two,table{animation:up .6s ease .25s both}
+.a1{animation:up .6s ease both}.a2{animation:up .7s ease .15s both}.a3{animation:up .6s ease .35s both}.a4{animation:up .6s ease .55s both}
+
+html,body{margin:0;height:100%;overflow:hidden;background:#111}
+#stage{position:fixed;width:1920px;height:1080px;left:50%;top:50%;transform-origin:0 0;direction:rtl}
+#stage>section{display:none;position:absolute;inset:0;box-sizing:border-box;overflow:hidden}
+#stage>section.active{display:flex}
+pre{white-space:pre;text-align:left}
+table{border-collapse:collapse;width:100%}
+td,th{padding:14px 18px;border-bottom:1px solid #D5D9E2;text-align:right}
+aside{display:none;position:absolute;left:0;right:0;bottom:0;background:#FFF3BF;color:#222;padding:20px 40px;font-size:28px}
+.notes aside{display:block}
+#bar{position:fixed;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;direction:ltr;color:#fff;background:rgba(0,0,0,.55);border-radius:10px;padding:6px 10px;font:16px Arial;opacity:.35}
+#bar:hover{opacity:1}
+#bar button{background:none;border:1px solid #888;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow a1">יסודות מדעי המחשב · C#&#8206;</p>
+<h1 class="a2">פעולות</h1>
+<p class="lead a3">כותבים פעם אחת, משתמשים כמה שרוצים</p>
+<pre class="code a4 small" dir="ltr">DrawSquare(3);
+DrawSquare(4);</pre>
+</section>
+<section id="builtin" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פעולות מובנות</p>
+<h2>כבר השתמשתם בפעולות</h2><div class="rows"><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"Hello"</span>);</pre><p>מדפיסה שורה למסך</p></div><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#8CC4FF">double</span> root = <span style="color:#7EE0C8">Math</span>.Sqrt(25);</pre><p>מחשבת שורש ריבועי: 5</p></div><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#8CC4FF">int</span> bigger = <span style="color:#7EE0C8">Math</span>.Max(7, 12);</pre><p>מחזירה את הגדול: 12</p></div><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#7EE0C8">Random</span> rnd = <span style="color:#8CC4FF">new</span> <span style="color:#7EE0C8">Random</span>();
+<span style="color:#8CC4FF">int</span> die = rnd.Next(1, 7);</pre><p>מגרילה מספר בין 1 ל-6</p></div></div>
+</section>
+<section id="classname" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">שם המחלקה ושם הפעולה</p>
+<h2>איך קוראים לפעולה?</h2><div class="anatomy"><div class="part p3"><p class="tok" dir="ltr">(25)</p><p class="lbl">הנתון שנשלח</p></div><div class="part p2"><p class="tok" dir="ltr">Sqrt</p><p class="lbl">שם הפעולה</p></div><p class="dot">.</p><div class="part p1"><p class="tok" dir="ltr">Math</p><p class="lbl">שם המחלקה</p></div></div><p class="note big fragment">כדי להשתמש בפעולה צריך לדעת <b>לאיזו מחלקה היא שייכת</b>.</p><p class="note  fragment">ב-Random יוצרים קודם משתנה (rnd), וקוראים לפעולה דרכו: rnd.Next</p>
+</section>
+<section id="blackbox" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">סומכים על הפעולה</p>
+<h2>קופסה שחורה</h2><div class="cols"><div class="side"><p class="note big fragment">אנחנו <b>לא יודעים</b> איזה קוד כתוב בפנים.</p><p class="note big fragment">מספיק לדעת: מה היא עושה, מה שולחים אליה ומה מקבלים ממנה.</p></div><div class="main" style="align-items:center;gap:12px"><div class="io" style="padding:14px 56px"><p style="font-size:52px">נכנס: 25</p></div><p class="arrow">↓</p><div class="box" style="padding:24px 90px"><p dir="ltr">Math.Sqrt</p><p class="q" style="font-size:80px">?</p></div><p class="arrow">↓</p><div class="io" style="padding:14px 56px"><p style="font-size:52px">יוצא: 5</p></div></div></div>
+</section>
+<section id="what" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">מה זו פעולה?</p>
+<h2>פעולה היא קטע קוד שנתנו לו שם</h2><p class="lead">אותו קוד שאתם כבר יודעים לכתוב. אין כאן פקודות חדשות.</p><div class="cols">
+<div class="side"><p class="note  fragment"><b>כתיבה</b>: כותבים את הקוד פעם אחת, מחוץ ל-Main.</p><p class="note  fragment"><b>זימון</b>: כותבים את השם עם סוגריים, וכל הקוד מתבצע.</p></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintTitle()
+{
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"=========="</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"   MENU"</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"=========="</span>);
+}</pre></div>
+</div>
+</section>
+<section id="voidnone" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">הפעולה הראשונה שלנו</p>
+<h2>פעולת void בלי פרמטרים</h2><div class="cols">
+<div class="side"><p class="note  fragment"><b>void</b>: הפעולה לא מחזירה ערך.</p><p class="note  fragment"><b>סוגריים ריקים</b>: היא לא מקבלת נתונים.</p><pre class="out fragment" dir="ltr">==========
+   MENU
+==========
+==========
+   MENU
+==========</pre></div>
+<div class="main"><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintTitle()
+{
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"=========="</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"   MENU"</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"=========="</span>);
+}
+
+<span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Main(<span style="color:#8CC4FF">string</span>[] args)
+{
+    PrintTitle();
+    PrintTitle();
+}</pre></div>
+</div>
+</section>
+<section id="why" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">למה צריך פעולות?</p>
+<h2>שני ריבועים, אותו קוד פעמיים</h2><div class="cols">
+<div class="side"><pre class="out " dir="ltr">***
+***
+***
+
+****
+****
+****
+****</pre><p class="note  fragment">רצף הפקודות <b>זהה</b>. רק המספר משתנה.</p><p class="note warn fragment">זה <b>שכפול קוד</b>.</p></div>
+<div class="main"><pre class="code small" dir="ltr"><span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> i = 0; i &lt; 3; i++)
+{
+    <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> j = 0; j &lt; 3; j++)
+        <span style="color:#7EE0C8">Console</span>.Write(<span style="color:#F4B183">"*"</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine();
+}
+
+<span style="color:#7EE0C8">Console</span>.WriteLine();
+
+<span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> i = 0; i &lt; 4; i++)
+{
+    <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> j = 0; j &lt; 4; j++)
+        <span style="color:#7EE0C8">Console</span>.Write(<span style="color:#F4B183">"*"</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine();
+}</pre></div>
+</div>
+</section>
+<section id="need" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">הצורך</p>
+<h2>ומה אם נרצה 10 ריבועים?</h2><div class="cards"><div class="card fragment"><h3>קוד ארוך</h3><p>כל ריבוע מוסיף עוד 6 שורות ל-Main</p></div><div class="card fragment"><h3>קשה לתקן</h3><p>רוצים # במקום *? צריך לתקן בעשרה מקומות</p></div><div class="card fragment"><h3>קשה לקרוא</h3><p>צריך לפענח כל לולאה כדי להבין מה היא עושה</p></div></div><p class="note big fragment">הפתרון: <b>לארוז</b> את הקוד פעם אחת, לתת לו שם, ולקרוא לו מתי שצריך.</p>
+</section>
+<section id="reuse" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">מִחזור קוד</p>
+<h2>ציור ריבוע בלי שכפול קוד</h2><div class="cols">
+<div class="side"><p class="note  fragment"><b>שם הפעולה</b> מעיד מה היא עושה: DrawSquare</p><p class="note  fragment"><b>פרמטר</b>: הנתון שהפעולה צריכה לקבל, size</p><p class="note  fragment"><b>זימון</b>: שולחים בכל פעם ערך אחר</p><pre class="code fragment small" dir="ltr">DrawSquare(3);
+<span style="color:#7EE0C8">Console</span>.WriteLine();
+DrawSquare(4);</pre></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> DrawSquare(<span style="color:#8CC4FF">int</span> size)
+{
+    <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> i = 0; i &lt; size; i++)
+    {
+        <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> j = 0; j &lt; size; j++)
+            <span style="color:#7EE0C8">Console</span>.Write(<span style="color:#F4B183">"*"</span>);
+        <span style="color:#7EE0C8">Console</span>.WriteLine();
+    }
+}</pre></div>
+</div>
+</section>
+<section id="order" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">רצף הפקודות</p>
+<h2>מה קורה בזמן ההרצה?</h2><div class="cols">
+<div class="side"><p class="step fragment"><b>1.</b> Main מגיע ל-DrawSquare(3)</p><p class="step fragment"><b>2.</b> קופצים לפעולה, size = 3, ומציירים</p><p class="step fragment"><b>3.</b> הפעולה הסתיימה, חוזרים ל-Main</p><p class="step fragment"><b>4.</b> WriteLine מדפיס שורה ריקה</p><p class="step fragment"><b>5.</b> שוב קופצים, הפעם size = 4</p><p class="step fragment"><b>6.</b> חוזרים ל-Main, התוכנית נגמרת</p></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Main(<span style="color:#8CC4FF">string</span>[] args)
+{
+    DrawSquare(3);
+    <span style="color:#7EE0C8">Console</span>.WriteLine();
+    DrawSquare(4);
+}</pre><pre class="out fragment" dir="ltr">***
+***
+***
+
+****
+****
+****
+****</pre></div>
+</div>
+</section>
+<section id="scope" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">טווח ההכרה</p>
+<h2>משתנה של פעולה חי רק בתוכה</h2><div class="cols">
+<div class="side"><p class="note  fragment"><b>size, i, j</b> מוכרים רק בתוך DrawSquare.</p><p class="note  fragment">הם <b>נולדים</b> כשהפעולה מזומנת, ו<b>נעלמים</b> כשהיא מסתיימת.</p><p class="note  fragment"><b>Main</b> לא רואה אותם, וגם הפעולה לא רואה את המשתנים של Main.</p></div>
+<div class="main"><div class="zone z1"><p class="ztitle" dir="ltr">Main</p><pre class="code " dir="ltr"><span style="color:#8CC4FF">int</span> side = 5;
+DrawSquare(side);</pre></div><div class="zone z2 fragment"><p class="ztitle" dir="ltr">DrawSquare</p><pre class="code " dir="ltr">size = 5
+i, j</pre></div></div>
+</div>
+</section>
+<section id="scopeerr" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">טווח ההכרה</p>
+<h2>מה לא יעבוד?</h2><div class="cols">
+<div class="side"><p class="note warn fragment">השורה עם ERROR <b>לא מתקמפלת</b>.</p><p class="note  fragment">המשתנה message שייך ל-SayHello בלבד.</p><p class="note  fragment">אם Main צריך את הערך, הפעולה צריכה <b>להחזיר</b> אותו. על זה בהמשך.</p></div>
+<div class="main"><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> SayHello()
+{
+    <span style="color:#8CC4FF">string</span> message = <span style="color:#F4B183">"Hello"</span>;
+    <span style="color:#7EE0C8">Console</span>.WriteLine(message);
+}
+
+<span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Main(<span style="color:#8CC4FF">string</span>[] args)
+{
+    SayHello();
+    <span style="color:#7EE0C8">Console</span>.WriteLine(message); // ERROR
+}</pre></div>
+</div>
+</section>
+<section id="param" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פעולות שמקבלות פרמטרים</p>
+<h2>מה זה פרמטר?</h2><div class="cols">
+<div class="side"><p class="note  fragment"><b>פרמטר</b> הוא משתנה שכתוב בסוגריים של כותרת הפעולה.</p><p class="note  fragment">הוא <b>מחכה לערך</b>. את הערך נותנים בזמן הזימון.</p><p class="note quote fragment">כאן count אומר: <b>כמה כוכביות</b> להדפיס.</p></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintStars(<span style="color:#8CC4FF">int</span> count)
+{
+    <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> i = 0; i &lt; count; i++)
+        <span style="color:#7EE0C8">Console</span>.Write(<span style="color:#F4B183">"*"</span>);
+    <span style="color:#7EE0C8">Console</span>.WriteLine();
+}</pre><pre class="code fragment" dir="ltr">PrintStars(5);</pre><pre class="out fragment" dir="ltr">*****</pre></div>
+</div>
+</section>
+<section id="paramflow" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פעולות שמקבלות פרמטרים</p>
+<h2>איך הערך נכנס לפעולה?</h2><div class="cols">
+<div class="side"><p class="note  fragment"><b>1.</b> שולחים 3, ואז count = 3</p><p class="note  fragment"><b>2.</b> שולחים 7, ואז count = 7</p><p class="note  fragment"><b>3.</b> אפשר לשלוח גם <b>משתנה</b>: הערך של n מועתק אל count</p><p class="note warn fragment">שם המשתנה ב-Main <b>לא חייב</b> להיות זהה לשם הפרמטר.</p></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Main(<span style="color:#8CC4FF">string</span>[] args)
+{
+    PrintStars(3);
+    PrintStars(7);
+
+    <span style="color:#8CC4FF">int</span> n = 4;
+    PrintStars(n);
+}</pre><pre class="out fragment" dir="ltr">***
+*******
+****</pre></div>
+</div>
+</section>
+<section id="paramtwo" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פעולות שמקבלות פרמטרים</p>
+<h2>שני פרמטרים: הסדר חשוב</h2><div class="cols">
+<div class="side"><p class="note  fragment">מפרידים בין הפרמטרים ב<b>פסיק</b>, ולכל אחד כותבים טיפוס.</p><p class="note  fragment">הערך <b>הראשון</b> נכנס ל-rows, <b>השני</b> ל-cols.</p><div class="row"><pre style="width:390px" class="code fragment small" dir="ltr">PrintRectangle(2, 5);</pre><pre class="out fragment" dir="ltr">*****
+*****</pre></div><div class="row"><pre style="width:390px" class="code fragment small" dir="ltr">PrintRectangle(5, 2);</pre><pre class="out fragment" dir="ltr">**
+**
+**
+**
+**</pre></div></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintRectangle(<span style="color:#8CC4FF">int</span> rows, <span style="color:#8CC4FF">int</span> cols)
+{
+    <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> i = 0; i &lt; rows; i++)
+    {
+        <span style="color:#8CC4FF">for</span> (<span style="color:#8CC4FF">int</span> j = 0; j &lt; cols; j++)
+            <span style="color:#7EE0C8">Console</span>.Write(<span style="color:#F4B183">"*"</span>);
+        <span style="color:#7EE0C8">Console</span>.WriteLine();
+    }
+}</pre></div>
+</div>
+</section>
+<section id="paramcalc" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פעולות שמקבלות פרמטרים</p>
+<h2>מקבלים, מחשבים, מדפיסים</h2><div class="cols">
+<div class="side"><p class="note  fragment"><b>מקבלים</b>: שני מספרים, width ו-height</p><p class="note  fragment"><b>מחשבים</b>: משתנה חדש בתוך הפעולה, area</p><p class="note  fragment"><b>מדפיסים</b> את התוצאה</p><pre class="out fragment" dir="ltr">The area is 12
+The area is 50</pre><p class="note quote fragment">בשקף הבא אותו מבנה בדיוק, רק עם נוסחה אחרת.</p></div>
+<div class="main"><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintArea(<span style="color:#8CC4FF">double</span> width, <span style="color:#8CC4FF">double</span> height)
+{
+    <span style="color:#8CC4FF">double</span> area = width * height;
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"The area is "</span> + area);
+}
+
+<span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Main(<span style="color:#8CC4FF">string</span>[] args)
+{
+    PrintArea(3, 4);
+    PrintArea(5, 10);
+}</pre></div>
+</div>
+</section>
+<section id="hypo" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פעולה שמקבלת שני פרמטרים</p>
+<h2>יתר במשולש ישר זווית</h2><div class="cols">
+<div class="side"><p class="note  fragment">מקבלת את שני הניצבים, a ו-b</p><p class="note big fragment"><span dir="ltr">c² = a² + b²</span></p><pre class="out fragment" dir="ltr">The hypotenuse is 5
+The hypotenuse is 13</pre></div>
+<div class="main"><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintYeter(<span style="color:#8CC4FF">double</span> a, <span style="color:#8CC4FF">double</span> b)
+{
+    <span style="color:#8CC4FF">double</span> c = <span style="color:#7EE0C8">Math</span>.Sqrt(a * a + b * b);
+    <span style="color:#7EE0C8">Console</span>.WriteLine(<span style="color:#F4B183">"The hypotenuse is "</span> + c);
+}
+
+<span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Main(<span style="color:#8CC4FF">string</span>[] args)
+{
+    PrintYeter(3, 4);
+    PrintYeter(5, 12);
+}</pre></div>
+</div>
+</section>
+<section id="sumvoid" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">סיכום ביניים</p>
+<h2>פעולה שמקבלת ומדפיסה</h2><div class="two"><div class="card"><h3>איך כותבים</h3><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Name(type p1, type p2)
+{
+    // code
+}</pre><p>לכל פרמטר טיפוס ושם, ביניהם פסיק</p></div><div class="card fragment"><h3>איך מפעילים</h3><pre class="code small" dir="ltr">Name(value1, value2);
+
+DrawSquare(4);
+PrintYeter(3, 4);</pre><p>שולחים ערכים בלבד, בלי לכתוב טיפוס</p></div></div>
+</section>
+<section id="wantvalue" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">מבוא לערך מוחזר</p>
+<h2>ואם נרצה לקבל את התוצאה?</h2><div class="cols">
+<div class="side"><p class="note  fragment">PrintYeter מציגה את היתר על המסך, וזהו.</p><p class="note big fragment">איך נחשב את <b>היקף המשולש</b>?</p><p class="note  fragment">צריך שהפעולה <b>תמסור</b> לנו את הערך, ואנחנו נחליט מה לעשות איתו.</p></div>
+<div class="main"><pre class="code " dir="ltr">PrintYeter(3, 4);
+
+<span style="color:#8CC4FF">double</span> perimeter = 3 + 4 + ???;</pre></div>
+</div>
+</section>
+<section id="ret" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">פקודת return</p>
+<h2>פעולה שמחזירה ערך</h2><div class="cols">
+<div class="side"><p class="note  fragment">במקום <b>void</b> כותבים את <b>טיפוס הערך המוחזר</b>: double</p><p class="note  fragment"><b>return</b> מוסרת את הערך למי שזימן את הפעולה</p><p class="note warn fragment">return גם <b>מסיימת</b> את הפעולה. שורות אחריה לא יתבצעו.</p></div>
+<div class="main"><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">double</span> Yeter(<span style="color:#8CC4FF">double</span> a, <span style="color:#8CC4FF">double</span> b)
+{
+    <span style="color:#8CC4FF">double</span> c = <span style="color:#7EE0C8">Math</span>.Sqrt(a * a + b * b);
+    <span style="color:#8CC4FF">return</span> c;
+}</pre></div>
+</div>
+</section>
+<section id="callret" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">הזימון מבחוץ</p>
+<h2>איך מפעילים ומקבלים את הערך?</h2><div class="rows"><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#8CC4FF">double</span> h = Yeter(3, 4);</pre><p>שומרים במשתנה</p></div><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#8CC4FF">double</span> perimeter = 3 + 4 + h;</pre><p>ממשיכים לחשב: 12</p></div><div class="row fragment "><pre class="code " dir="ltr"><span style="color:#7EE0C8">Console</span>.WriteLine(Yeter(5, 12));</pre><p>מדפיסים ישירות: 13</p></div><div class="row fragment bad"><pre class="code " dir="ltr">Yeter(3, 4);</pre><p>מתקמפל, אבל הערך הולך לאיבוד</p></div></div>
+</section>
+<section id="compare" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">ההבדלים</p>
+<h2>שלושה סוגי פעולות</h2><table><tr><th style="width:20%">&#160;</th><th style="width:24%">לא מקבלת, מדפיסה</th><th style="width:24%">מקבלת ומדפיסה</th><th style="width:32%">מקבלת ומחזירה</th></tr><tr><td><b>כותרת</b></td><td>&#8206;static void PrintTitle()&#8206;</td><td>&#8206;static void DrawSquare(int size)&#8206;</td><td>&#8206;static double Yeter(double a, double b)&#8206;</td></tr><tr><td><b>זימון</b></td><td>&#8206;PrintTitle();&#8206;</td><td>&#8206;DrawSquare(4);&#8206;</td><td>&#8206;double h = Yeter(3, 4);&#8206;</td></tr><tr><td><b>נתונים נכנסים</b></td><td>אין</td><td>יש</td><td>יש</td></tr><tr><td><b>ערך חוזר</b></td><td>אין</td><td>אין</td><td>יש, בעזרת return</td></tr><tr><td><b>אותה תוצאה תמיד?</b></td><td>כן</td><td>תלוי בערכים</td><td>תלוי בערכים</td></tr></table>
+</section>
+<section id="summary" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">סיכום</p>
+<h2>מה למדנו היום</h2><div class="grid"><div class="card fragment"><h3>למה פעולות</h3><p>כותבים פעם אחת, משתמשים הרבה, מתקנים במקום אחד</p></div><div class="card fragment"><h3>פעולות מובנות</h3><p>Console, Math, Random: קופסה שחורה שסומכים עליה</p></div><div class="card fragment"><h3>כתיבה וזימון</h3><p>כותרת וגוף מחוץ ל-Main, זימון בשם ובסוגריים</p></div><div class="card fragment"><h3>פרמטרים</h3><p>הנתונים שהפעולה מקבלת</p></div><div class="card fragment"><h3>טווח הכרה</h3><p>משתני הפעולה מוכרים רק בתוכה</p></div><div class="card fragment"><h3>void או return</h3><p>void מבצעת, return מוסרת ערך בחזרה</p></div></div>
+</section>
+<section id="signature" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">חתימת הפעולה</p>
+<h2>הכותרת מספרת את הסיפור</h2><div class="anatomy"><div class="part fragment p3" data-fragment-index="4"><p class="tok" dir="ltr">(double a, double b)</p><p class="lbl">מה היא צריכה לקבל</p></div><div class="part fragment p2" data-fragment-index="3"><p class="tok" dir="ltr">Yeter</p><p class="lbl">מה היא עושה</p></div><div class="part fragment p1" data-fragment-index="2"><p class="tok" dir="ltr">double</p><p class="lbl">מה היא מחזירה</p></div><div class="part fragment p0" data-fragment-index="1"><p class="tok" dir="ltr">static</p><p class="lbl">שייכת למחלקה</p></div></div><p class="note big quote fragment">"תנו לי שני ניצבים, ואחזיר לכם את אורך היתר."</p><p class="note big fragment">עוד לפני שקוראים את גוף הפעולה, אפשר לדעת איך להשתמש בה.</p>
+</section>
+<section id="sigread" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">חתימת הפעולה: דוגמאות</p>
+<h2>קוראים את הכותרת ומספרים</h2><div class="rows"><div class="row "><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintLine()</pre><p class="fragment">מדפיסה קו. לא צריכה כלום, לא מחזירה כלום</p></div><div class="row "><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintStars(<span style="color:#8CC4FF">int</span> count)</pre><p class="fragment">תנו מספר, ואדפיס כמות כזו של כוכביות</p></div><div class="row "><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">int</span> Max(<span style="color:#8CC4FF">int</span> a, <span style="color:#8CC4FF">int</span> b)</pre><p class="fragment">תנו שני מספרים, ואחזיר את הגדול</p></div><div class="row "><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">static</span> bool IsEven(<span style="color:#8CC4FF">int</span> num)</pre><p class="fragment">תנו מספר, ואענה: זוגי או לא</p></div><div class="row "><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">double</span> Average(<span style="color:#8CC4FF">int</span> a, <span style="color:#8CC4FF">int</span> b, <span style="color:#8CC4FF">int</span> c)</pre><p class="fragment">תנו שלושה ציונים, ואחזיר ממוצע</p></div></div>
+</section>
+<section id="sigwrite" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">עכשיו אתם</p>
+<h2>מהסיפור אל הכותרת</h2><p class="lead">כתבו כותרת מתאימה לכל סיפור.</p><div class="rows"><div class="row"><p style="width:640px">אדפיס ברכה לשם שתיתנו לי</p><pre class="code fragment" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> Greet(<span style="color:#8CC4FF">string</span> name)</pre></div><div class="row"><p style="width:640px">אחזיר את הריבוע של מספר שלם</p><pre class="code fragment" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">int</span> Square(<span style="color:#8CC4FF">int</span> num)</pre></div><div class="row"><p style="width:640px">אענה אם מספר שלם הוא חיובי</p><pre class="code fragment" dir="ltr"><span style="color:#8CC4FF">static</span> bool IsPositive(<span style="color:#8CC4FF">int</span> num)</pre></div><div class="row"><p style="width:640px">אחזיר את שטח העיגול לפי הרדיוס</p><pre class="code fragment" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">double</span> CircleArea(<span style="color:#8CC4FF">double</span> radius)</pre></div></div>
+</section>
+<section id="signames" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">חתימת הפעולה</p>
+<h2>שם טוב מספר את הסיפור</h2><div class="two"><div class="card"><h3>לא ברור</h3><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">int</span> F(<span style="color:#8CC4FF">int</span> a, <span style="color:#8CC4FF">int</span> b)
+
+<span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> DoIt(<span style="color:#8CC4FF">int</span> x)
+
+<span style="color:#8CC4FF">static</span> bool Check(<span style="color:#8CC4FF">int</span> n)</pre><p>אי אפשר לדעת מה יקרה בלי לקרוא את כל הקוד</p></div><div class="card fragment"><h3>ברור</h3><pre class="code small" dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">int</span> Max(<span style="color:#8CC4FF">int</span> a, <span style="color:#8CC4FF">int</span> b)
+
+<span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">void</span> PrintStars(<span style="color:#8CC4FF">int</span> count)
+
+<span style="color:#8CC4FF">static</span> bool IsEven(<span style="color:#8CC4FF">int</span> num)</pre><p>השם אומר מה הפעולה עושה, והפרמטרים אומרים עם מה</p></div></div><p class="note big fragment">שם של פעולה מתחיל באות גדולה, ולרוב בפועל: <span dir="ltr">Print, Get, Is</span></p>
+</section>
+<section id="sigcall" class="" lang="he" dir="rtl" data-transition="fade">
+<p class="eyebrow">הכותרת קובעת איך משתמשים</p>
+<h2>איזה זימון מתאים לכותרת?</h2><pre class="code " dir="ltr"><span style="color:#8CC4FF">static</span> <span style="color:#8CC4FF">int</span> Max(<span style="color:#8CC4FF">int</span> a, <span style="color:#8CC4FF">int</span> b)</pre><div class="rows"><div class="row "><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">int</span> m = Max(3, 8);</pre><p class="fragment">תקין: m שווה 8</p></div><div class="row bad"><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">int</span> m = Max(3);</pre><p class="fragment">שגיאה: חסר ערך שני</p></div><div class="row bad"><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">string</span> s = Max(3, 8);</pre><p class="fragment">שגיאה: חוזר int ולא string</p></div><div class="row bad"><pre style="width:920px" class="code " dir="ltr"><span style="color:#8CC4FF">int</span> m = Max(2.5, 4);</pre><p class="fragment">שגיאה: 2.5 אינו int</p></div></div>
+</section>
+</div>
+<div id="bar"><button id="next" title="הבא">◀</button><span id="num"></span><button id="prev" title="הקודם">▶</button><button id="full" title="מסך מלא (F)">⛶</button></div>
+<script>
+var stage=document.getElementById('stage');
+var slides=Array.from(stage.children);
+var cur=0,step=0;
+function groups(s){
+  var f=Array.from(s.querySelectorAll('.fragment'));
+  var keyed=f.map(function(e,i){var k=e.getAttribute('data-fragment-index');return {e:e,k:k===null?1000+i:Number(k),i:i};});
+  keyed.sort(function(a,b){if(a.k!==b.k){return a.k-b.k;}return a.i-b.i;});
+  var out=[],last=null;
+  keyed.forEach(function(x){if(x.k!==last){out.push([]);last=x.k;}out[out.length-1].push(x.e);});
+  return out;
+}
+function paint(){
+  groups(slides[cur]).forEach(function(g,i){g.forEach(function(e){e.classList.toggle('visible',i<step);});});
+  document.getElementById('num').textContent=(cur+1)+' / '+slides.length;
+}
+function show(n,all){
+  slides[cur].classList.remove('active');
+  cur=n;
+  step=0;
+  if(all){step=groups(slides[cur]).length;}
+  paint();
+  slides[cur].classList.add('active');
+  history.replaceState(null,'','#'+(cur+1));
+}
+function next(){
+  if(step<groups(slides[cur]).length){step++;paint();return;}
+  if(cur<slides.length-1){show(cur+1,false);}
+}
+function prev(){
+  if(step>0){step--;paint();return;}
+  if(cur>0){show(cur-1,true);}
+}
+function fit(){
+  var k=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform='scale('+k+') translate(-50%,-50%)';
+}
+function full(){
+  if(document.fullscreenElement){document.exitFullscreen();return;}
+  document.documentElement.requestFullscreen();
+}
+addEventListener('keydown',function(e){
+  if(['ArrowLeft','ArrowDown','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();next();}
+  else if(['ArrowRight','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();prev();}
+  else if(e.key==='Home'){show(0,false);}
+  else if(e.key==='End'){show(slides.length-1,false);}
+  else if(e.key==='f'||e.key==='F'){full();}
+});
+stage.addEventListener('click',next);
+document.getElementById('next').onclick=function(e){next();e.target.blur();};
+document.getElementById('prev').onclick=function(e){prev();e.target.blur();};
+document.getElementById('full').onclick=function(e){full();e.target.blur();};
+addEventListener('resize',fit);
+fit();
+var start=Number(location.hash.slice(1))-1;
+if(!(start>=0&&start<slides.length)){start=0;}
+show(start,false);
+</script>
+</body>
+</html>
